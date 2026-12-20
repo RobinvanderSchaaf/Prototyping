@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Proto.Player
+namespace GreyboxGames.PlayerController
 {
     ///<summary>
     /// Wraps the Input System actions so other components never touch input directly.

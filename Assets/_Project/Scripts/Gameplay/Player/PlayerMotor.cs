@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Proto.Player
+namespace GreyboxGames.PlayerController
 {
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(PlayerInputReader))]
