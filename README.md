@@ -1,43 +1,31 @@
-# Unity Prototype Template
+# Prototyping
 
-Reusable Unity 6 sandbox for fast gameplay prototyping. Open it, drop in your own controller, and test against ready-made reference geometry.
-
-## Features
-
-- **URP** project with fast Play mode (Domain Reload and Scene Reload disabled)
-- **ProBuilder sandbox scene** with a 100 x 100 m floor, ramp, stairs, platforms, wall, and 1 m reference cubes
-- **World-space grid materials** (Shader Graph, triplanar): every square is exactly 1 m on any surface
-- **Debug tools**: scene reload, slow motion, and an FPS / time scale overlay
-- **Editor tool** to regenerate the grid textures
+Greybox Games' main prototyping project: a third-person wave-survival roguelike. Built from the Unity Prototype Template.
 
 ## Requirements
 
-- Unity 6 (6000.x) with the Universal 3D (URP) template
-- Packages: Input System, ProBuilder
-- Optional: VS Code with the Unity extension and C# Dev Kit
+- Unity 6 (6000.6.12f1)
+- Universal Render Pipeline
+- Packages: Input System, ProBuilder, and the Greybox Player Controller (installed from git, see below)
 
 ## Getting started
 
-1. Click **Use this template** on GitHub, or clone the repo.
+1. Clone the repo.
 2. Open the folder with Unity Hub.
 3. Open `Assets/_Project/Scenes/Sandbox.unity`.
-4. Press Play.
+4. Press Play. Click inside the Game view to lock the cursor.
 
-## Project structure
+The first open takes a few minutes while Unity downloads the player package and rebuilds the Library folder.
 
-```
-Assets/
-  _Project/
-    Art/            Grid textures, materials, SG_WorldGrid shader graph
-    Prefabs/        Reusable reference geometry
-    Scenes/         Sandbox.unity
-    Scripts/
-      Core/
-      Debug/        SandboxHotkeys, FpsOverlay
-      Editor/       GridTextureGenerator
-      Gameplay/     Your prototype code goes here
-    Settings/
-```
+## Controls
+
+| Input | Action |
+|---|---|
+| WASD / left stick | Move (relative to the camera) |
+| Mouse / right stick | Orbit the camera |
+| Space | Jump |
+| Left Shift | Sprint |
+| Esc | Release the cursor (click to lock it again) |
 
 ## Debug hotkeys
 
@@ -45,29 +33,40 @@ Assets/
 |---|---|
 | R | Reload the scene |
 | T | Toggle slow motion |
-| Esc | Unlock the cursor |
+| K | Knockback the player |
+| L | Toggle player control |
+| P | Teleport the player to the origin |
 
-Add `SandboxHotkeys` and `FpsOverlay` to a `_Debug` GameObject in your scene.
+The hotkeys live on the `_Debug` object in the sandbox scene.
 
-## Grid materials
+## Project structure
 
-Materials use `SG_WorldGrid` with triplanar projection, so tiling is independent of mesh size.
+```
+Assets/
+  _Project/
+    Art/          Grid textures, materials, SG_WorldGrid shader graph
+    Prefabs/      Player_Hero and CameraRig_Game (variants of the package prefabs)
+    Scenes/       Sandbox.unity
+    Scripts/
+      Core/
+      Debug/      SandboxHotkeys, FpsOverlay, MotorDebugTester
+      Editor/     GridTextureGenerator, OpenDefaultScene
+      Gameplay/   Game code
+    Settings/
+```
 
-To change line color or thickness:
+## Player controller package
 
-1. Edit the values in `Scripts/Editor/GridTextureGenerator.cs`.
-2. Run **Tools > Proto > Generate Grid Textures**.
+The player and camera come from the Greybox Player Controller package:
 
-The materials keep their texture references; no reassignment is needed.
+https://github.com/RobinvanderSchaaf/greybox-playercontroller
+
+It is pinned to a version tag in `Packages/manifest.json`. To update, change the tag and let Unity reimport.
+
+Packages are read-only, so game-specific changes (values, model, animations, extra components) go in the prefab variants in `Assets/_Project/Prefabs`. To change the package itself, remove its line from the manifest, install it from disk (Package Manager > + > Install package from disk), edit, then tag a new version in the package repo and switch the manifest back to the git URL. Never commit a `file:` path.
 
 ## Notes
 
-- Domain Reload is disabled for fast iteration. Statics are not reset between Play sessions, so reset them with `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`.
-- Keep third-party assets outside `_Project`.
-- Large binary assets are tracked with Git LFS (`png`, `psd`, `fbx`, `wav`, `mp3`, `exr`).
-
-## Starting a new prototype
-
-1. Use this repo as a template.
-2. Put your code in `Scripts/Gameplay/`.
-3. Test against the reference geometry in the Sandbox scene.
+- Domain Reload is disabled for fast Play mode. Statics are not reset between Play sessions, so reset them with `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`.
+- The grid materials use world-space triplanar projection, so every square is 1 m on any surface. To change the grid look, edit `GridTextureGenerator.cs` and run Tools > Proto > Generate Grid Textures.
+- Git LFS is not enabled. Enable it before adding large assets: `git lfs install` and `git lfs track "*.fbx" "*.wav" "*.mp3" "*.psd"`.
