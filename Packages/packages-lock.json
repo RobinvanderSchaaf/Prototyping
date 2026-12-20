@@ -1,13 +1,13 @@
 {
   "dependencies": {
     "com.greyboxgames.playercontroller": {
-      "version": "https://github.com/RobinvanderSchaaf/greybox-playercontroller.git#0.1.0",
+      "version": "https://github.com/RobinvanderSchaaf/greybox-playercontroller.git#0.2.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.inputsystem": "1.20.1"
       },
-      "hash": "6ae2571e580ef600e9f3e5b104e7e9d46e31a50a"
+      "hash": "53dec99d0f28f4c0ed6ba0a252c0f3346c3f7744"
     },
     "com.unity.burst": {
       "version": "2.0.0",
