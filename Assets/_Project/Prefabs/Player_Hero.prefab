@@ -10,7 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 464855721983178448, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
       propertyPath: m_Name
-      value: Player Variant
+      value: Player_Hero
+      objectReference: {fileID: 0}
+    - target: {fileID: 464855721983178448, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6161145182016749143, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
       propertyPath: m_SkinWidth
@@ -23,6 +27,10 @@ PrefabInstance:
     - target: {fileID: 8131110890292572077, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
       propertyPath: groundCheckDistance
       value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8131110890292572077, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
+      propertyPath: groundLayers.m_Bits
+      value: 247
       objectReference: {fileID: 0}
     - target: {fileID: 8333093138534497643, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
       propertyPath: m_LocalPosition.x
