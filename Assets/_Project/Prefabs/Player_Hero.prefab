@@ -75,5 +75,27 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 464855721983178448, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3085265470185212252}
   m_SourcePrefab: {fileID: 100100000, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
+--- !u!1 &8202778269625058851 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 464855721983178448, guid: d3deadc9dfd501b48955960a6cabf406, type: 3}
+  m_PrefabInstance: {fileID: 8621403373668069619}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3085265470185212252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8202778269625058851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9973cf9e1aa59446abdda6a539a0abd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Proto.Combat.Health
+  maxHealth: 100
+  invulnerabilityTime: 0.5
